@@ -110,15 +110,20 @@ export function createAdapterUtils(
   const getEntityMetadata: AdapterUtils["getEntityMetadata"] = (
     entityName: string
   ) => {
-    const normalizedEntityName = normalizeEntityName(entityName)
+    const entities = Array.from(metadata.getAll().values())
 
-    if (!metadata.has(normalizedEntityName)) {
-      createAdapterError(
-        `Cannot find metadata for "${normalizedEntityName}" entity. Make sure it defined and listed in your Mikro ORM config.`
+    let entity = entities.find(e => e.tableName === entityName)
+    if (!entity) {
+      entity = entities.find(
+        e => e.tableName === naming.classToTableName(entityName)
       )
     }
-
-    return metadata.get(normalizedEntityName)
+    if (!entity) {
+      createAdapterError(
+        `Cannot find metadata for "${entityName}" entity. Make sure it defined and listed in your Mikro ORM config.`
+      )
+    }
+    return metadata.getByClassName(entity.className)
   }
 
   /**
