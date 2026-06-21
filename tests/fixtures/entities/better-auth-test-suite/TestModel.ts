@@ -1,4 +1,5 @@
-import {Entity, JsonType, PrimaryKey, Property} from "@mikro-orm/better-sqlite"
+import {JsonType} from "@mikro-orm/core"
+import {Entity, PrimaryKey, Property} from "@mikro-orm/decorators/legacy"
 
 @Entity()
 export class TestModel {
